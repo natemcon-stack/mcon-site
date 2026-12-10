@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ServicePage from "@/components/ServicePage";
 
 export const metadata = {
@@ -50,14 +51,22 @@ export default function Page() {
       <h2>Garage doors</h2>
       <p>
         We service, supply and install garage doors — whether that&apos;s a repair to
-        what you have or a full replacement.
+        what you have or a full replacement.{" "}
+        <Link href="/door-and-garage-door-services" className="text-red underline hover:text-red-dark">
+          More on garage door and door service
+        </Link>
+        .
       </p>
 
       <h2>Gutters</h2>
       <p>
         We install European-style gutters. If you&apos;re after seamless aluminum,
         we&apos;d point you to Modern Windows or Gutter Shark — both local, both do good
-        work.
+        work.{" "}
+        <Link href="/gutters" className="text-red underline hover:text-red-dark">
+          More on gutters
+        </Link>
+        .
       </p>
 
       <h2>How we build a deck</h2>

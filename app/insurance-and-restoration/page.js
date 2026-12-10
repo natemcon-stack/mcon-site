@@ -1,15 +1,18 @@
 import ServicePage from "@/components/ServicePage";
 
+// This is the destination for the old /areas-of-service/powell-river-restoration-contractors
+// page, so the title and heading lead with what people search: flood and water damage
+// restoration in Powell River.
 export const metadata = {
-  title: "Insurance restoration — flooding and water damage",
+  title: "Flood and water damage restoration in Powell River",
   description:
-    "Water removal, documented moisture testing and full subtrade coordination after an insurance claim in Powell River and the qathet region.",
+    "Water removal, documented moisture testing and full subtrade coordination after a flood or an insurance claim in Powell River and the qathet region.",
 };
 
 export default function Page() {
   return (
     <ServicePage
-      title="Restoration after an insurance claim"
+      title="Flood and water damage restoration in Powell River"
       lede="Flooding, water damage and the rebuild that follows."
       photos={[
         {

@@ -11,7 +11,16 @@ export const metadata = {
   },
   description:
     "Renovations, new builds, decks, concrete and insurance restoration on the Upper Sunshine Coast. Published rates, weekly invoicing, red seal carpentry.",
-  openGraph: { type: "website", locale: "en_CA", siteName: "M-CON Enterprises Inc." },
+  // A real photo of the work as the default share image, so a link pasted into Facebook
+  // or a text shows a picture rather than a bare title. Pages that set their own
+  // openGraph (blog posts) supply their own image.
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    siteName: "M-CON Enterprises Inc.",
+    images: [{ url: "/images/home-1.jpg", alt: "A Williams Lake home after a full exterior upgrade" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
@@ -34,6 +43,9 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "GeneralContractor",
               name: "M-CON Enterprises Inc.",
+              // The former name, and what some people type. Machine-readable only: it's
+              // never shown on a page, but tells Google these are the same business.
+              alternateName: ["MCON Construction", "Muth Construction"],
               telephone: "+1-778-230-7676",
               email: "office@mconenterprisesinc.ca",
               url: "https://mconenterprisesinc.ca",
