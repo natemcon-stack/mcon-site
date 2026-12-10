@@ -24,6 +24,15 @@ The site works without any of these — the form just can't send. Set them to ma
 | `LEAD_NOTIFY_EMAIL` | Where enquiry notifications go |
 | `LEAD_FROM_EMAIL` | Sending address, e.g. `website@mconenterprisesinc.ca` |
 
+For the blog (see "Blog" below):
+
+| Variable | What it's for |
+|---|---|
+| `BLOG_ADMIN_PASSWORD` | The password you type at `/admin/blog`. At least 8 characters; use a long one. Without it the editor stays switched off |
+| `BLOG_SESSION_SECRET` | Optional. Signs the sign-in cookie. Defaults to the password; set it separately if you want to change the password without signing everyone out |
+
+The blog also uses `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from the table above.
+
 Find `LEAD_COMPANY_ID` with:
 
 ```sql
@@ -82,8 +91,51 @@ once you've chosen it.
 All copy lives in the page files. Rates, services, phone and email are in
 `lib/services.js`, so changing a rate is one edit in one place.
 
+## Blog
+
+Posts are written at **`/admin/blog`**, not in the code. Type a title and the text, tap
+**Add photo** to put a picture where the cursor is, then **Publish**. It's live straight
+away at `/blog/<title-as-a-web-address>`, appears on `/blog`, and is added to the sitemap.
+
+**One-time setup**
+
+1. In the Supabase SQL editor (same project as the CRM), run `supabase/blog.sql`. It
+   creates a `blog_posts` table and a public `blog-images` bucket. It touches nothing the
+   CRM uses.
+2. In Vercel, set `BLOG_ADMIN_PASSWORD` (and confirm the two Supabase variables are set),
+   then redeploy.
+3. Go to `/admin/blog` and sign in.
+
+**Writing format** — plain text, no code. A blank line starts a paragraph. `## Heading`,
+`- list item`, `**bold**`, `[words](https://address)`. Photos are inserted for you as
+`![caption](address)`; the caption is also the photo's alt text, so describe what it shows.
+
+**Photos** are shrunk to 1600px in the browser before upload, which keeps them under
+Vercel's 4.5 MB request limit and keeps pages fast. You can also drag photos in or paste
+them. Unsaved text is kept on the device you're typing on, so a dropped connection doesn't
+lose a post.
+
+**Notes**
+
+- A post's web address is made from its title the first time it's published and then
+  never changes, so a link someone shared keeps working.
+- Drafts and unpublished posts are never visible to visitors.
+- There is one shared password and no user accounts. That's enough for one writer; if more
+  people need to post, this is the place to add proper sign-in.
+- Typed text is rendered as text, never as HTML, so nothing pasted into a post can run a
+  script on the site.
+- Running the site locally against a local Supabase works; photo URLs on
+  `http://localhost` / `127.0.0.1` are allowed for that (`lib/markup.js`).
+
 ## Redirects
 
 `next.config.mjs` maps every old LinkNow URL to its new page, including a wildcard for
 the 95 `/areas-of-service/*` location pages. Don't remove these — they're what stops the
 old site's search ranking being thrown away.
+
+The four old location pages that were still bringing in Google traffic in late 2026
+(door services, gutter services, home repairs, restoration contractors) go to their own
+pages (`/door-and-garage-door-services`, `/gutters`, `/home-repairs`,
+`/insurance-and-restoration`), and so does the same service under any other town's old
+URL. Everything else under `/areas-of-service/` still falls through to the home page. Those
+specific rules must stay above the wildcards.

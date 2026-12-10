@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SERVICES, PHONE, PHONE_HREF, EMAIL } from "@/lib/services";
+import { SERVICES, LOCAL_PAGES, PHONE, PHONE_HREF, EMAIL } from "@/lib/services";
 import Logo from "@/components/Logo";
 
 export default function Footer() {
@@ -26,7 +26,7 @@ export default function Footer() {
 
           <nav aria-label="Services">
             <ul className="columns-2 gap-6 text-sm">
-              {SERVICES.map((s) => (
+              {[...SERVICES, ...LOCAL_PAGES].map((s) => (
                 <li key={s.slug} className="mb-1.5">
                   <Link href={`/${s.slug}`} className="hover:text-red">{s.title}</Link>
                 </li>
@@ -34,6 +34,7 @@ export default function Footer() {
             </ul>
             <ul className="mt-4 border-t border-rule pt-3 text-sm">
               <li className="mb-1.5"><Link href="/gallery" className="hover:text-red">Our work</Link></li>
+              <li className="mb-1.5"><Link href="/blog" className="hover:text-red">Blog</Link></li>
               <li className="mb-1.5"><Link href="/about" className="hover:text-red">About</Link></li>
               <li className="mb-1.5"><Link href="/faq" className="hover:text-red">FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-red">Contact</Link></li>
